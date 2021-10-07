@@ -23,6 +23,6 @@ while p.poll() is None:
         p.send_signal(signal.SIGCONT)  # resume the process
         time.sleep(DUTY_CYCLE)
 ```
-**Boom!** No more CPU getting smashed, an adjustable "duty cycle" (that I have actually made such that I can update DUTY_CYCLE in a separate thread via MQTT), and no more fans trying to take off.
+**Boom!** No more CPU getting smashed, an adjustable "duty cycle" (that I have actually made such that I can update `DUTY_CYCLE` in a separate thread via MQTT), and no more fans trying to take off. Note that `DUTY_CYCLE` should be a number greater than zero and less than 1.
 
 I don't think this will work on Windows (because Windows), but I can confirm it works on both MacOS and Linux.
